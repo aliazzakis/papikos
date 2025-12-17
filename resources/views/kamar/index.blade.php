@@ -57,6 +57,11 @@
                                     <span class="badge badge-success">Kosong</span>
                                 @else
                                     <span class="badge badge-danger">Terisi</span>
+                                    @if($kamar->sewaAktif && $kamar->sewaAktif->penghuni)
+                                        <div class="small mt-1" style="color: var(--text-secondary);">
+                                            👤 {{ $kamar->sewaAktif->penghuni->nama }}
+                                        </div>
+                                    @endif
                                 @endif
                             </td>
                             <td>

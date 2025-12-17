@@ -17,7 +17,7 @@ class KamarController extends Controller
             $query->where('status', $status);
         }
         
-        $kamars = $query->orderBy('no_kamar')->get();
+        $kamars = $query->with('sewaAktif')->orderBy('no_kamar')->get();
         
         return view('kamar.index', compact('kamars', 'status'));
     }

@@ -27,4 +27,12 @@ class Kamar extends Model
     {
         return $this->hasMany(SewaKamar::class, 'no_kamar', 'no_kamar');
     }
+
+    // Get current active rental with penghuni info
+    public function sewaAktif()
+    {
+        return $this->hasOne(SewaKamar::class, 'no_kamar', 'no_kamar')
+                    ->where('status', 'aktif')
+                    ->with('penghuni');
+    }
 }
