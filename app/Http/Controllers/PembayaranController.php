@@ -30,6 +30,12 @@ class PembayaranController extends Controller
             'tgl_bayar' => now(),
         ]);
 
+        // Update status lunas pada sewa
+        $sewa = $pembayaran->sewaKamar;
+        if ($sewa) {
+            $sewa->hitungDanUpdateStatus();
+        }
+
         return redirect()->route('pembayaran.index')
             ->with('success', 'Pembayaran berhasil dikonfirmasi.');
     }
@@ -88,6 +94,7 @@ class PembayaranController extends Controller
         $request->validate([
             'id_sewa' => 'required|exists:sewa_kamars,id_sewa',
             'bulan_tahun' => 'required|string|max:7',
+            'jumlah_bulan' => 'required|integer|min:1|max:12',
             'jumlah_bayar' => 'required|integer|min:1',
             'bukti' => 'required|file|mimes:jpg,jpeg,png,pdf|max:2048',
         ]);
@@ -108,16 +115,30 @@ class PembayaranController extends Controller
             $buktiPath = $filename;
         }
 
-        Pembayaran::create([
-            'id_sewa' => $request->id_sewa,
-            'bulan_tahun' => $request->bulan_tahun,
-            'jumlah_bayar' => $request->jumlah_bayar,
-            'metode' => 'transfer',
-            'status' => 'pending',
-            'bukti_transfer' => $buktiPath,
-        ]);
+        // Calculate jumlah bayar per bulan
+        $jumlahBulan = $request->jumlah_bulan;
+        $jumlahBayarPerBulan = $sewa->tarif_bulanan;
+        
+        // Parse starting month
+        $startDate = \Carbon\Carbon::createFromFormat('Y-m', $request->bulan_tahun);
+        
+        // Create payment records for each month
+        for ($i = 0; $i < $jumlahBulan; $i++) {
+            $bulanTahun = $startDate->copy()->addMonths($i)->format('Y-m');
+            
+            Pembayaran::create([
+                'id_sewa' => $request->id_sewa,
+                'bulan_tahun' => $bulanTahun,
+                'jumlah_bayar' => $jumlahBayarPerBulan,
+                'metode' => 'transfer',
+                'status' => 'pending',
+                'bukti_transfer' => $buktiPath,
+            ]);
+        }
 
+        $bulanText = $jumlahBulan > 1 ? "$jumlahBulan bulan" : "1 bulan";
+        
         return redirect()->route('pembayaran.histori')
-            ->with('success', 'Pembayaran berhasil dikirim. Menunggu konfirmasi admin.');
+            ->with('success', "Pembayaran $bulanText berhasil dikirim. Menunggu konfirmasi admin.");
     }
 }

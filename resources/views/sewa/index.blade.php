@@ -24,8 +24,8 @@
                         <th>No Kamar</th>
                         <th>Tipe</th>
                         <th>Tgl Mulai</th>
-                        <th>Tgl Selesai</th>
                         <th>Tarif/Bulan</th>
+                        <th>Bulan Lunas</th>
                         <th>Status</th>
                         <th class="text-right">Aksi</th>
                     </tr>
@@ -38,8 +38,10 @@
                             <td>{{ $sewa->no_kamar }}</td>
                             <td>{{ $sewa->kamar->tipe ?? '-' }}</td>
                             <td>{{ $sewa->tgl_mulai->format('d/m/Y') }}</td>
-                            <td>{{ $sewa->tgl_selesai_rencana->format('d/m/Y') }}</td>
                             <td>Rp {{ number_format($sewa->tarif_bulanan, 0, ',', '.') }}</td>
+                            <td>
+                                <span class="badge badge-success">{{ $sewa->jumlah_bulan_lunas }} Bulan</span>
+                            </td>
                             <td>
                                 @if($sewa->status == 'aktif')
                                     <span class="badge badge-success">Aktif</span>
@@ -48,16 +50,19 @@
                                 @endif
                             </td>
                             <td class="text-right">
-                                @if($sewa->status == 'aktif')
-                                    <form action="{{ route('sewa.selesai', $sewa->id_sewa) }}" method="POST" style="display: inline;" onsubmit="return confirm('Tandai sewa ini selesai?')">
-                                        @csrf
-                                        <button type="submit" class="btn btn-sm btn-warning">
-                                            ✅ Selesai
-                                        </button>
-                                    </form>
-                                @else
-                                    <span class="text-muted small">-</span>
-                                @endif
+                                <div class="actions" style="justify-content: flex-end;">
+                                    <a href="{{ route('sewa.detail', $sewa->id_sewa) }}" class="btn btn-sm btn-primary">
+                                        📋 Detail
+                                    </a>
+                                    @if($sewa->status == 'aktif')
+                                        <form action="{{ route('sewa.selesai', $sewa->id_sewa) }}" method="POST" style="display: inline;" onsubmit="return confirm('Tandai sewa ini selesai?')">
+                                            @csrf
+                                            <button type="submit" class="btn btn-sm btn-warning">
+                                                ✅ Selesai
+                                            </button>
+                                        </form>
+                                    @endif
+                                </div>
                             </td>
                         </tr>
                     @empty

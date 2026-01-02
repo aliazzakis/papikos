@@ -67,8 +67,9 @@ class DatabaseSeeder extends Seeder
             'id_penghuni' => $penghuni1->id_penghuni,
             'no_kamar' => 201,
             'tgl_mulai' => now()->subMonths(3),
-            'tgl_selesai_rencana' => now()->addMonths(9),
             'tarif_bulanan' => 850000,
+            'total_terbayar' => 0,
+            'status_lunas' => 'belum_lunas',
             'status' => 'aktif',
             'catatan' => 'Mahasiswa semester 5',
         ]);
@@ -79,8 +80,9 @@ class DatabaseSeeder extends Seeder
             'id_penghuni' => $penghuni2->id_penghuni,
             'no_kamar' => 202,
             'tgl_mulai' => now()->subMonths(2),
-            'tgl_selesai_rencana' => now()->addMonths(10),
             'tarif_bulanan' => 1250000,
+            'total_terbayar' => 0,
+            'status_lunas' => 'belum_lunas',
             'status' => 'aktif',
             'catatan' => 'Karyawan swasta',
         ]);

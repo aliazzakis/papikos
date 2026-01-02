@@ -15,6 +15,7 @@ class Pengaduan extends Model
         'id_penghuni',
         'judul',
         'isi',
+        'foto',
         'status',
         'tanggapan',
         'tgl_pengaduan',

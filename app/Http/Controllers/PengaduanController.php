@@ -73,6 +73,7 @@ class PengaduanController extends Controller
         $request->validate([
             'judul' => 'required|string|max:200',
             'isi' => 'required|string',
+            'foto' => 'nullable|file|mimes:jpg,jpeg,png|max:2048',
         ]);
 
         $user = Auth::user();
@@ -82,10 +83,19 @@ class PengaduanController extends Controller
             return redirect('/')->with('error', 'Data penghuni tidak ditemukan.');
         }
 
+        $fotoPath = null;
+        if ($request->hasFile('foto')) {
+            $file = $request->file('foto');
+            $filename = 'pengaduan_' . time() . '_' . rand(1000, 9999) . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('uploads/pengaduan'), $filename);
+            $fotoPath = $filename;
+        }
+
         Pengaduan::create([
             'id_penghuni' => $penghuni->id_penghuni,
             'judul' => $request->judul,
             'isi' => $request->isi,
+            'foto' => $fotoPath,
             'status' => 'baru',
             'tgl_pengaduan' => now(),
         ]);

@@ -13,7 +13,6 @@ return new class extends Migration
             $table->unsignedBigInteger('id_penghuni');
             $table->unsignedInteger('no_kamar');
             $table->date('tgl_mulai');
-            $table->date('tgl_selesai_rencana');
             $table->unsignedInteger('tarif_bulanan');
             $table->enum('status', ['aktif', 'selesai'])->default('aktif');
             $table->text('catatan')->nullable();

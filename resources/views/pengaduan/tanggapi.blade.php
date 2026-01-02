@@ -45,6 +45,17 @@
                 </div>
             </div>
             
+            @if($pengaduan->foto)
+                <div class="mb-2">
+                    <div class="small text-muted">Foto Pendukung</div>
+                    <div style="margin-top: 8px;">
+                        <a href="{{ asset('uploads/pengaduan/' . $pengaduan->foto) }}" target="_blank">
+                            <img src="{{ asset('uploads/pengaduan/' . $pengaduan->foto) }}" alt="Foto Pengaduan" style="max-width: 100%; max-height: 300px; border-radius: 8px; cursor: pointer;">
+                        </a>
+                    </div>
+                </div>
+            @endif
+            
             @if($pengaduan->tanggapan)
                 <div class="mt-3">
                     <div class="small text-muted">Tanggapan Admin</div>

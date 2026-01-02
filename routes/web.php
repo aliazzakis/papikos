@@ -38,6 +38,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/sewa', [SewaController::class, 'index'])->name('sewa.index');
         Route::get('/sewa/create', [SewaController::class, 'create'])->name('sewa.create');
         Route::post('/sewa', [SewaController::class, 'store'])->name('sewa.store');
+        Route::get('/sewa/{id}/detail', [SewaController::class, 'detail'])->name('sewa.detail');
+        Route::get('/sewa/{id}/perpanjang', [SewaController::class, 'perpanjang'])->name('sewa.perpanjang');
+        Route::post('/sewa/{id}/perpanjang', [SewaController::class, 'storePerpanjang'])->name('sewa.storePerpanjang');
         Route::post('/sewa/{id}/selesai', [SewaController::class, 'selesai'])->name('sewa.selesai');
 
         // Pembayaran Admin

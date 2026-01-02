@@ -7,6 +7,7 @@ use App\Models\Kamar;
 use App\Models\Penghuni;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
 
 class SewaController extends Controller
 {
@@ -38,18 +39,21 @@ class SewaController extends Controller
             'id_penghuni' => 'required|exists:penghunis,id_penghuni',
             'no_kamar' => 'required|exists:kamars,no_kamar',
             'tgl_mulai' => 'required|date',
-            'tgl_selesai_rencana' => 'required|date|after:tgl_mulai',
-            'tarif_bulanan' => 'required|integer|min:0',
             'catatan' => 'nullable|string',
         ]);
 
-        DB::transaction(function () use ($request) {
+        // Get tarif from Kamar directly
+        $kamar = Kamar::where('no_kamar', $request->no_kamar)->firstOrFail();
+        $tarifBulanan = $kamar->harga_per_bulan;
+
+        DB::transaction(function () use ($request, $tarifBulanan) {
             SewaKamar::create([
                 'id_penghuni' => $request->id_penghuni,
                 'no_kamar' => $request->no_kamar,
                 'tgl_mulai' => $request->tgl_mulai,
-                'tgl_selesai_rencana' => $request->tgl_selesai_rencana,
-                'tarif_bulanan' => $request->tarif_bulanan,
+                'tarif_bulanan' => $tarifBulanan,
+                'total_terbayar' => 0,
+                'status_lunas' => 'belum_lunas',
                 'status' => 'aktif',
                 'catatan' => $request->catatan,
             ]);
@@ -60,6 +64,14 @@ class SewaController extends Controller
 
         return redirect()->route('sewa.index')
             ->with('success', 'Sewa kamar berhasil ditambahkan.');
+    }
+
+    public function detail($id)
+    {
+        $sewa = SewaKamar::with(['penghuni', 'kamar', 'pembayarans'])->findOrFail($id);
+        $periodeList = $sewa->getPeriodeWithStatus();
+        
+        return view('sewa.detail', compact('sewa', 'periodeList'));
     }
 
     public function selesai($id)

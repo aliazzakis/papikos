@@ -19,6 +19,7 @@
                         <th>ID</th>
                         <th>Penghuni</th>
                         <th>Judul</th>
+                        <th>Foto</th>
                         <th>Tanggal</th>
                         <th>Status</th>
                         <th class="text-right">Aksi</th>
@@ -30,6 +31,15 @@
                             <td>{{ $p->id_pengaduan }}</td>
                             <td class="fw-semibold">{{ $p->penghuni->nama ?? '-' }}</td>
                             <td>{{ Str::limit($p->judul, 40) }}</td>
+                            <td>
+                                @if($p->foto)
+                                    <a href="{{ asset('uploads/pengaduan/' . $p->foto) }}" target="_blank">
+                                        <img src="{{ asset('uploads/pengaduan/' . $p->foto) }}" alt="Foto" style="width: 50px; height: 50px; object-fit: cover; border-radius: 6px;">
+                                    </a>
+                                @else
+                                    <span class="text-muted">-</span>
+                                @endif
+                            </td>
                             <td>{{ $p->tgl_pengaduan ? $p->tgl_pengaduan->format('d/m/Y') : '-' }}</td>
                             <td>
                                 @if($p->status == 'baru')
@@ -48,7 +58,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="text-center" style="padding: 60px;">
+                            <td colspan="7" class="text-center" style="padding: 60px;">
                                 <div class="empty-state">
                                     <div class="empty-state-icon">📭</div>
                                     <div class="empty-state-title">Belum ada pengaduan</div>

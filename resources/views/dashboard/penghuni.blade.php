@@ -50,9 +50,9 @@
         </div>
         
         <div class="stat-card warning">
-            <div class="stat-icon">⏰</div>
-            <div class="stat-value">{{ $sewa_aktif->tgl_selesai_rencana->format('d/m/Y') }}</div>
-            <div class="stat-label">Berakhir Rencana</div>
+            <div class="stat-icon">💰</div>
+            <div class="stat-value">{{ $sewa_aktif->jumlah_bulan_lunas }}</div>
+            <div class="stat-label">Bulan Lunas</div>
         </div>
     @endif
 </div>
